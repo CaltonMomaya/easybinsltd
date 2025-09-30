@@ -1,0 +1,2055 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Easy Bin Enterprises Limited - Waste Management Solutions</title>
+    <style>
+        /* Global Styles with Footer Theme Colors */
+        :root {
+            --primary-green: #062806;
+            --secondary-green: #2c3e50;
+            --accent-green: #27ae60;
+            --light-green: #E8F5E9;
+            --highlight-green: #2E7D32;
+            --dark-green: #1b5e20;
+            --footer-bg: linear-gradient(135deg, #062806, #2c3e50);
+            --footer-text: white;
+            --footer-accent: #27ae60;
+            --footer-secondary: #f39c12;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: var(--footer-bg);
+            color: var(--footer-text);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: var(--footer-bg);
+            color: var(--footer-text);
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--footer-text);
+        }
+        
+        .tagline {
+            font-style: italic;
+            color: #ecf0f1;
+        }
+        
+        .mobile-nav-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--footer-text);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Navigation Styles */
+        nav {
+            background: var(--primary-green);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            justify-content: center;
+        }
+        
+        nav li {
+            margin: 0 15px;
+        }
+        
+        nav a {
+            color: var(--footer-text);
+            text-decoration: none;
+            padding: 15px 10px;
+            display: block;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        nav a:hover {
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 4px;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(6, 40, 6, 0.8), rgba(44, 62, 80, 0.8)), url('https://images.unsplash.com/photo-1562077980-9f6aac3648c8?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--footer-text);
+            text-align: center;
+            padding: 100px 0;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: var(--footer-accent);
+            color: var(--footer-text);
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(39, 174, 96, 0.3);
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 20px rgba(39, 174, 96, 0.4);
+        }
+        
+        /* Section Styles */
+        section {
+            padding: 60px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--footer-text);
+            font-size: 2.2rem;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, var(--footer-accent), #2ecc71);
+            border-radius: 2px;
+        }
+        
+        .content-box {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-left: 4px solid var(--footer-accent);
+            color: var(--footer-text);
+        }
+        
+        /* Service Cards */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+        
+        .service-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 30px 25px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+            color: var(--footer-text);
+        }
+        
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, var(--footer-accent), #2ecc71);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+            border-color: var(--footer-accent);
+        }
+        
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .service-icon {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+        
+        .service-card h3 {
+            color: var(--footer-text);
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+        
+        .service-card p {
+            color: #ecf0f1;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        
+        /* Service Modals */
+        .service-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            overflow-y: auto;
+            padding: 20px;
+        }
+        
+        .modal-content {
+            background: var(--footer-bg);
+            max-width: 1000px;
+            margin: 40px auto;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 50px rgba(0, 0, 0, 0.3);
+            animation: modalFadeIn 0.5s ease;
+            color: var(--footer-text);
+        }
+        
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .modal-header {
+            background: linear-gradient(to right, var(--footer-accent), #2ecc71);
+            color: var(--footer-text);
+            padding: 25px 30px;
+            position: relative;
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--footer-text);
+        }
+        
+        .modal-close:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: rotate(90deg);
+        }
+        
+        .modal-title {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        
+        .modal-subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .modal-body {
+            padding: 30px;
+        }
+        
+        .service-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .service-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .service-features, .service-benefits {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid var(--footer-accent);
+        }
+        
+        .service-features h4, .service-benefits h4 {
+            color: var(--footer-text);
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+        
+        .service-features ul, .service-benefits ul {
+            list-style-type: none;
+        }
+        
+        .service-features li, .service-benefits li {
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            padding-left: 25px;
+            color: var(--footer-text);
+        }
+        
+        .service-features li:before, .service-benefits li:before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--footer-accent);
+            font-weight: bold;
+        }
+        
+        .service-description-full {
+            line-height: 1.7;
+            color: #ecf0f1;
+            margin-bottom: 25px;
+            font-size: 1.05rem;
+        }
+        
+        .back-home-btn {
+            display: inline-block;
+            background: var(--primary-green);
+            color: var(--footer-text);
+            padding: 10px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            margin-right: 15px;
+            box-shadow: 0 4px 10px rgba(6, 40, 6, 0.3);
+        }
+        
+        .back-home-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 15px rgba(6, 40, 6, 0.4);
+        }
+        
+        /* Map Styles */
+        .map-container {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .map-placeholder {
+            position: relative;
+            height: 500px;
+            background: linear-gradient(135deg, rgba(232, 245, 233, 0.2), rgba(200, 230, 201, 0.2));
+            overflow: hidden;
+        }
+        
+        .nairobi-outline {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80%;
+            height: 80%;
+            fill: rgba(39, 174, 96, 0.1);
+            stroke: var(--footer-accent);
+            stroke-width: 2;
+            animation: pulse 3s infinite;
+        }
+        
+        .area {
+            position: absolute;
+            border-radius: 8px;
+            background: rgba(46, 204, 113, 0.7);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--footer-text);
+            font-weight: bold;
+            font-size: 14px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            opacity: 0;
+            animation: fadeIn 1s forwards;
+        }
+        
+        .area:hover {
+            transform: scale(1.05);
+            background: rgba(46, 204, 113, 0.9);
+            z-index: 10;
+        }
+        
+        .area-info {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            max-width: 300px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+            z-index: 100;
+            color: #333;
+        }
+        
+        .area-info.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .area-info h3 {
+            color: var(--secondary-green);
+            margin-bottom: 8px;
+            font-size: 1.2rem;
+        }
+        
+        .area-info p {
+            color: #555;
+            font-size: 0.9rem;
+        }
+        
+        .map-label {
+            position: absolute;
+            font-weight: bold;
+            color: var(--footer-text);
+            z-index: 5;
+        }
+        
+        .nairobi-label {
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 1.8rem;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 10px 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .areas-label {
+            bottom: 20px;
+            right: 20px;
+            font-size: 1.2rem;
+            background: rgba(46, 204, 113, 0.9);
+            color: var(--footer-text);
+            padding: 8px 15px;
+            border-radius: 8px;
+        }
+        
+        .service-description {
+            text-align: center;
+            margin-top: 20px;
+            color: #ecf0f1;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            padding: 0 20px;
+        }
+        
+        .legend {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            margin: 0 10px;
+            color: var(--footer-text);
+        }
+        
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+            margin-right: 8px;
+        }
+        
+        .served {
+            background: rgba(46, 204, 113, 0.7);
+        }
+        
+        .central {
+            background: rgba(52, 152, 219, 0.7);
+        }
+        
+        @keyframes pulse {
+            0% {
+                stroke-width: 2;
+            }
+            50% {
+                stroke-width: 4;
+            }
+            100% {
+                stroke-width: 2;
+            }
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        
+        @keyframes highlight {
+            0% {
+                box-shadow: 0 0 0 0 rgba(46, 204, 113, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(46, 204, 113, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(46, 204, 113, 0);
+            }
+        }
+        
+        .highlight {
+            animation: highlight 2s;
+        }
+        
+        /* Footer Styles */
+        footer {
+            background: var(--footer-bg);
+            color: var(--footer-text);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .marquee {
+            background: #032f15;
+            padding: 10px 0;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .stats-section {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 40px 0;
+            border-bottom: 2px solid var(--footer-accent);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            text-align: center;
+        }
+
+        .stat-item {
+            padding: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--footer-secondary);
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px rgba(243, 156, 18, 0.5);
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            color: #ecf0f1;
+            font-weight: 500;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            padding: 50px 0 30px;
+        }
+
+        .footer-section h3 {
+            color: var(--footer-accent);
+            margin-bottom: 20px;
+            font-size: 1.4rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--footer-secondary);
+        }
+
+        .footer-section p {
+            line-height: 1.6;
+            margin-bottom: 15px;
+            color: #bdc3c7;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 12px;
+            transition: transform 0.3s ease;
+        }
+
+        .footer-section ul li:hover {
+            transform: translateX(5px);
+        }
+
+        .footer-section ul li a {
+            transition: color 0.3s ease;
+            display: inline-block;
+            padding: 5px 0;
+            color: var(--footer-text);
+            text-decoration: none;
+        }
+
+        .footer-section ul li a:hover {
+            color: var(--footer-accent) !important;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin: 20px 0 10px;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .social-link:hover {
+            background: var(--footer-accent);
+            transform: translateY(-3px);
+            border-color: var(--footer-secondary);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .social-handle {
+            font-weight: bold;
+            color: var(--footer-secondary);
+            font-size: 1.1rem;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #34495e;
+            padding: 20px 0;
+            text-align: center;
+            color: #95a5a6;
+        }
+        
+        /* Other Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background: var(--footer-bg);
+            border-radius: 8px;
+            max-width: 500px;
+            width: 90%;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            position: relative;
+            color: var(--footer-text);
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .modal-title {
+            color: var(--footer-text);
+            font-size: 1.5rem;
+        }
+        
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #ecf0f1;
+        }
+        
+        .back-btn {
+            display: block;
+            margin: 20px auto 0;
+            background: var(--primary-green);
+            color: var(--footer-text);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        .quiz-section {
+            margin: 20px 0;
+        }
+        
+        .quiz-question {
+            margin-bottom: 15px;
+        }
+        
+        .quiz-option {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            margin: 5px 0;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--footer-text);
+        }
+        
+        .quiz-option:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        .quiz-option.selected {
+            background-color: rgba(232, 245, 233, 0.2);
+            border-color: var(--footer-accent);
+        }
+        
+        .option-checkbox {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #ccc;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            color: transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .option-checkbox.checked {
+            background-color: var(--footer-accent);
+            border-color: var(--footer-accent);
+            color: white;
+        }
+        
+        .quiz-answer {
+            display: none;
+            background: rgba(232, 245, 233, 0.2);
+            color: var(--footer-text);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 10px;
+            }
+            
+            .mobile-nav-toggle {
+                display: block;
+                position: absolute;
+                right: 20px;
+                top: 15px;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                display: none;
+            }
+            
+            nav ul.active {
+                display: flex;
+            }
+            
+            nav li {
+                margin: 0;
+                text-align: center;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .service-details {
+                grid-template-columns: 1fr;
+            }
+            
+            .modal-content {
+                margin: 20px auto;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .stat-number {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .map-placeholder {
+                height: 400px;
+            }
+            
+            .area {
+                font-size: 12px;
+            }
+            
+            .nairobi-label {
+                font-size: 1.4rem;
+            }
+            
+            .areas-label {
+                font-size: 1rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .hero {
+                padding: 60px 0;
+            }
+            
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            section {
+                padding: 40px 0;
+            }
+            
+            .content-box {
+                padding: 20px;
+            }
+            
+            .service-card {
+                padding: 20px 15px;
+            }
+            
+            .modal-body {
+                padding: 20px;
+            }
+        }
+        
+        /* Animation for counters */
+        @keyframes countUp {
+            from {
+                transform: translateY(20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .stat-number.animated {
+            animation: countUp 1s ease-out;
+        }
+
+        /* Floating animation for visual interest */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .stat-item:hover .stat-number {
+            animation: float 2s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">Easy Bin Enterprises Ltd</div>
+                <div class="tagline">Your Trusted Waste Management Partner</div>
+                <button class="mobile-nav-toggle" id="mobileNavToggle">☰</button>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <ul id="mainNav">
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#history">History</a></li>
+                <li><a href="#values">Core Values</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#" id="careersLink">Careers</a></li>
+                <li><a href="#" id="faqLink">FAQ</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Professional Waste Management Solutions</h1>
+            <p>Providing environmentally sustainable, eco-friendly waste management services since 2014</p>
+            <a href="#contact" class="cta-button">Contact Us Today</a>
+        </div>
+    </section>
+    
+    <!-- Company Profile -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">Company Profile</h2>
+            <div class="content-box">
+                <p>We offer services aimed at ensuring customer satisfaction, consistently delivering high-quality results in everything we undertake. Our goal is to position ourselves as leaders in providing innovative, cutting-edge solutions to our clients. We take pride in offering environmentally sustainable; eco-friendly products that incorporate waste minimization systems. Our team consists of professionals, and we continuously train our employees to meet international standards in waste management services.</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Company History -->
+    <section id="history" style="background-color: rgba(232, 245, 233, 0.2);">
+        <div class="container">
+            <h2 class="section-title">Company History</h2>
+            <div class="content-box">
+                <p>Easy Bins Enterprises Ltd has been successfully operating in Kenya since 2014. Incorporated on 9th October 2014, the company was established with the aim of providing Nairobi with comprehensive waste management solutions. Founded on the vision of treating waste as a valuable secondary resource, Easy Bins offers a full spectrum of environmental services focused on the sustainable management of limited resources.</p>
+                <p>These services include the collection, transfer, processing, recycling, and disposal of commercial and industrial waste, with final disposal at the Dandora site. Our focus is on delivering service excellence, ensuring customer satisfaction, maintaining high-quality standards, and upholding a professional reputation.</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Service Areas Map -->
+    <section>
+        <div class="container">
+            <h2 class="section-title">Areas We Serve</h2>
+            <div class="map-container">
+                <div class="map-placeholder">
+                    <!-- Nairobi outline -->
+                    <svg class="nairobi-outline" viewBox="0 0 100 100">
+                        <path d="M30,20 L70,20 L80,40 L75,60 L60,80 L40,80 L25,60 L20,40 Z" />
+                    </svg>
+                    
+                    <!-- Service areas -->
+                    <div class="area" style="top: 25%; left: 35%; width: 20%; height: 15%; animation-delay: 0.5s;" data-area="Westlands">
+                        Westlands
+                    </div>
+                    <div class="area" style="top: 40%; left: 45%; width: 18%; height: 12%; animation-delay: 1s;" data-area="Industrial Area">
+                        Industrial Area
+                    </div>
+                    <div class="area" style="top: 60%; left: 40%; width: 22%; height: 18%; animation-delay: 1.5s;" data-area="Karen">
+                        Karen
+                    </div>
+                    <div class="area" style="top: 55%; left: 25%; width: 15%; height: 12%; animation-delay: 2s;" data-area="Langata">
+                        Langata
+                    </div>
+                    <div class="area" style="top: 35%; left: 20%; width: 16%; height: 14%; animation-delay: 2.5s;" data-area="Kileleshwa">
+                        Kileleshwa
+                    </div>
+                    <div class="area" style="top: 50%; left: 60%; width: 18%; height: 13%; animation-delay: 3s;" data-area="South B/C">
+                        South B/C
+                    </div>
+                    <div class="area" style="top: 30%; left: 60%; width: 15%; height: 12%; animation-delay: 3.5s;" data-area="Parklands">
+                        Parklands
+                    </div>
+                    
+                    <!-- Area info box -->
+                    <div class="area-info">
+                        <h3>Area Name</h3>
+                        <p>Hover over or click on an area to see details about our services in that location.</p>
+                    </div>
+                    
+                    <!-- Map labels -->
+                    <div class="map-label nairobi-label">Nairobi County</div>
+                    <div class="map-label areas-label">Serving All Areas of Nairobi</div>
+                </div>
+                
+                <div class="legend">
+                    <div class="legend-item">
+                        <div class="legend-color served"></div>
+                        <span>Service Areas</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color central"></div>
+                        <span>Central Business District</span>
+                    </div>
+                </div>
+                
+                <p class="service-description">
+                    We provide comprehensive waste management services across all areas of Nairobi, including Industrial Area, 
+                    Westlands, Karen, Langata, and surrounding regions. Our services include residential waste collection, 
+                    commercial waste management, recycling programs, and sustainable disposal solutions.
+                </p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Vision & Mission -->
+    <section>
+        <div class="container">
+            <div class="content-box">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
+                    <div>
+                        <h3 style="color: var(--footer-accent); margin-bottom: 15px;">Vision Statement</h3>
+                        <p>To be a leading hygiene services provider offering superior services of the highest quality to our clients.</p>
+                    </div>
+                    <div>
+                        <h3 style="color: var(--footer-accent); margin-bottom: 15px;">Mission Statement</h3>
+                        <p>To provide high quality cleaning services at the most competitive price.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Core Values -->
+    <section id="values" style="background-color: rgba(232, 245, 233, 0.2);">
+        <div class="container">
+            <h2 class="section-title">Core Values</h2>
+            <div class="content-box">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+                    <div>
+                        <h4 style="color: var(--footer-accent);">Performance</h4>
+                        <p>We are the team that meets its performance objective every time, every way with no excuse, we do right the first time and always.</p>
+                    </div>
+                    <div>
+                        <h4 style="color: var(--footer-accent);">Honesty</h4>
+                        <p>We speak openly and directly, with empathy, respect and willingness to resolve all issues through mutual compromise.</p>
+                    </div>
+                    <div>
+                        <h4 style="color: var(--footer-accent);">Integrity</h4>
+                        <p>We do what we say.</p>
+                    </div>
+                    <div>
+                        <h4 style="color: var(--footer-accent);">Empowerment</h4>
+                        <p>We empower team members to do what is necessary to exceed the expectations of external and internal customers.</p>
+                    </div>
+                    <div>
+                        <h4 style="color: var(--footer-accent);">Team Worker</h4>
+                        <p>We treat all team member with respect, dignity and integrity.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Our Services -->
+    <section id="services">
+        <div class="container">
+            <h2 class="section-title">Our Services</h2>
+            <div class="services-grid">
+                <!-- Waste Management -->
+                <div class="service-card" onclick="openServiceModal('waste-management')">
+                    <div class="service-icon">🗑️</div>
+                    <h3>Waste Management</h3>
+                    <p>Comprehensive waste collection, segregation, recycling, and disposal services for commercial and industrial clients.</p>
+                </div>
+                
+                <!-- Commercial Cleaning -->
+                <div class="service-card" onclick="openServiceModal('commercial-cleaning')">
+                    <div class="service-icon">🏢</div>
+                    <h3>Commercial Cleaning</h3>
+                    <p>Professional cleaning services for offices, retail stores, schools, hospitals, and industrial units.</p>
+                </div>
+                
+                <!-- Domestic Cleaning -->
+                <div class="service-card" onclick="openServiceModal('domestic-cleaning')">
+                    <div class="service-icon">🏠</div>
+                    <h3>Domestic Cleaning</h3>
+                    <p>Expert cleaning solutions for homes of all sizes in residential estates across Nairobi.</p>
+                </div>
+                
+                <!-- Post Builders Cleaning -->
+                <div class="service-card" onclick="openServiceModal('post-builders-cleaning')">
+                    <div class="service-icon">🔨</div>
+                    <h3>Post Builders Cleaning</h3>
+                    <p>Thorough cleaning services for residential and commercial properties after construction.</p>
+                </div>
+                
+                <!-- Upholstery Cleaning -->
+                <div class="service-card" onclick="openServiceModal('upholstery-cleaning')">
+                    <div class="service-icon">🛋️</div>
+                    <h3>Upholstery Cleaning</h3>
+                    <p>Professional upholstery cleaning using state-of-the-art equipment and specialized treatments.</p>
+                </div>
+                
+                <!-- Events Clean Up -->
+                <div class="service-card" onclick="openServiceModal('events-clean-up')">
+                    <div class="service-icon">🎉</div>
+                    <h3>Events Clean Up</h3>
+                    <p>Post-event cleaning services for corporate events, parties, rallies, and music gatherings.</p>
+                </div>
+                
+                <!-- Swimming Pool Cleaning -->
+                <div class="service-card" onclick="openServiceModal('swimming-pool-cleaning')">
+                    <div class="service-icon">🏊</div>
+                    <h3>Swimming Pool Cleaning</h3>
+                    <p>Technical pool maintenance including chemical testing, cleaning, and maintenance services.</p>
+                </div>
+                
+                <!-- Landscaping & Gardening -->
+                <div class="service-card" onclick="openServiceModal('landscaping-gardening')">
+                    <div class="service-icon">🌿</div>
+                    <h3>Landscaping & Gardening</h3>
+                    <p>Professional garden and grounds maintenance for residential and commercial properties.</p>
+                </div>
+                
+                <!-- Pest Control & Fumigation -->
+                <div class="service-card" onclick="openServiceModal('pest-control-fumigation')">
+                    <div class="service-icon">🐀</div>
+                    <h3>Pest Control & Fumigation</h3>
+                    <p>Effective extermination and prevention treatments for ants, roaches, termites, rodents, and other pests.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Service Modals -->
+    
+    <!-- Waste Management Modal -->
+    <div id="waste-management" class="service-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-close" onclick="closeServiceModal('waste-management')">×</div>
+                <h2 class="modal-title">Waste Management</h2>
+                <p class="modal-subtitle">Comprehensive waste solutions for a cleaner Nairobi</p>
+            </div>
+            <div class="modal-body">
+                <img src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80" alt="Waste Management" class="service-image">
+                
+                <p class="service-description-full">
+                    Our comprehensive waste management services are designed to handle all types of waste generated by commercial and industrial facilities in Nairobi. We follow environmentally responsible practices with a focus on recycling and proper disposal.
+                </p>
+                
+                <div class="service-details">
+                    <div class="service-features">
+                        <h4>Our Services Include:</h4>
+                        <ul>
+                            <li>Regular waste collection schedules</li>
+                            <li>Waste segregation at source</li>
+                            <li>Recycling programs for paper, plastic, glass</li>
+                            <li>Organic waste composting</li>
+                            <li>Hazardous waste disposal</li>
+                            <li>E-waste management</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="service-benefits">
+                        <h4>Benefits:</h4>
+                        <ul>
+                            <li>Compliance with environmental regulations</li>
+                            <li>Reduced environmental impact</li>
+                            <li>Cost-effective waste solutions</li>
+                            <li>Customized service plans</li>
+                            <li>24/7 emergency response</li>
+                            <li>Detailed waste reporting</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <a href="https://wa.me/254700467558?text=I%20saw%20this%20on%20your%20website%20can%20I%20get%20the%20quote%20of%20Waste%20Management%20service?" class="cta-button">Get Waste Management Quote</a>
+                <button class="back-home-btn" onclick="closeServiceModal('waste-management')">Back to Home</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Commercial Cleaning Modal -->
+    <div id="commercial-cleaning" class="service-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-close" onclick="closeServiceModal('commercial-cleaning')">×</div>
+                <h2 class="modal-title">Commercial Cleaning</h2>
+                <p class="modal-subtitle">Professional cleaning for business environments</p>
+            </div>
+            <div class="modal-body">
+                <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80" alt="Commercial Cleaning" class="service-image">
+                
+                <p class="service-description-full">
+                    Our commercial cleaning services are tailored to maintain pristine business environments that impress clients and create productive workspaces for employees. We use eco-friendly products and advanced equipment to deliver exceptional results.
+                </p>
+                
+                <div class="service-details">
+                    <div class="service-features">
+                        <h4>Our Services Include:</h4>
+                        <ul>
+                            <li>Daily office cleaning</li>
+                            <li>Carpet and floor care</li>
+                            <li>Window cleaning</li>
+                            <li>Restroom sanitation</li>
+                            <li>Kitchen and breakroom cleaning</li>
+                            <li>High-dusting and detail cleaning</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="service-benefits">
+                        <h4>Benefits:</h4>
+                        <ul>
+                            <li>Healthier work environment</li>
+                            <li>Enhanced professional image</li>
+                            <li>Extended lifespan of facilities</li>
+                            <li>Flexible scheduling options</li>
+                            <li>Trained and vetted staff</li>
+                            <li>Green cleaning options available</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <a href="https://wa.me/254700467558?text=I%20saw%20this%20on%20your%20website%20can%20I%20get%20the%20quote%20of%20Commercial%20Cleaning%20service?" class="cta-button">Get Commercial Cleaning Quote</a>
+                <button class="back-home-btn" onclick="closeServiceModal('commercial-cleaning')">Back to Home</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Domestic Cleaning Modal -->
+    <div id="domestic-cleaning" class="service-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-close" onclick="closeServiceModal('domestic-cleaning')">×</div>
+                <h2 class="modal-title">Domestic Cleaning</h2>
+                <p class="modal-subtitle">Expert cleaning solutions for your home</p>
+            </div>
+            <div class="modal-body">
+                <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80" alt="Domestic Cleaning" class="service-image">
+                
+                <p class="service-description-full">
+                    Our domestic cleaning services provide thorough and reliable cleaning solutions for homes across Nairobi. We understand that every home is unique, which is why we offer customized cleaning plans to meet your specific needs and schedule.
+                </p>
+                
+                <div class="service-details">
+                    <div class="service-features">
+                        <h4>Our Services Include:</h4>
+                        <ul>
+                            <li>Regular home cleaning</li>
+                            <li>Deep cleaning services</li>
+                            <li>Kitchen and bathroom sanitization</li>
+                            <li>Floor mopping and vacuuming</li>
+                            <li>Dusting and surface cleaning</li>
+                            <li>Window cleaning</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="service-benefits">
+                        <h4>Benefits:</h4>
+                        <ul>
+                            <li>Healthier living environment</li>
+                            <li>More free time for your family</li>
+                            <li>Professional cleaning standards</li>
+                            <li>Flexible scheduling</li>
+                            <li>Trusted and vetted cleaners</li>
+                            <li>Eco-friendly cleaning products</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <a href="https://wa.me/254700467558?text=I%20saw%20this%20on%20your%20website%20can%20I%20get%20the%20quote%20of%20Domestic%20Cleaning%20service?" class="cta-button">Get Domestic Cleaning Quote</a>
+                <button class="back-home-btn" onclick="closeServiceModal('domestic-cleaning')">Back to Home</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Post Builders Cleaning Modal -->
+    <div id="post-builders-cleaning" class="service-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-close" onclick="closeServiceModal('post-builders-cleaning')">×</div>
+                <h2 class="modal-title">Post Builders Cleaning</h2>
+                <p class="modal-subtitle">Thorough cleaning after construction projects</p>
+            </div>
+            <div class="modal-body">
+                <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80" alt="Post Builders Cleaning" class="service-image">
+                
+                <p class="service-description-full">
+                    Our post-construction cleaning service ensures your newly built or renovated property is spotless and ready for occupancy. We specialize in removing construction debris, dust, and residues that remain after building work is completed.
+                </p>
+                
+                <div class="service-details">
+                    <div class="service-features">
+                        <h4>Our Services Include:</h4>
+                        <ul>
+                            <li>Construction debris removal</li>
+                            <li>Deep dust removal from all surfaces</li>
+                            <li>Window and glass cleaning</li>
+                            <li>Floor scrubbing and polishing</li>
+                            <li>Cabinet and fixture cleaning</li>
+                            <li>Final touch-up cleaning</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="service-benefits">
+                        <h4>Benefits:</h4>
+                        <ul>
+                            <li>Ready-to-use spaces</li>
+                            <li>Removal of hazardous construction dust</li>
+                            <li>Professional finish to construction projects</li>
+                            <li>Time-saving solution</li>
+                            <li>Comprehensive cleaning checklist</li>
+                            <li>Flexible scheduling around your timeline</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <a href="https://wa.me/254700467558?text=I%20saw%20this%20on%20your%20website%20can%20I%20get%20the%20quote%20of%20Post%20Builders%20Cleaning%20service?" class="cta-button">Get Post Builders Cleaning Quote</a>
+                <button class="back-home-btn" onclick="closeServiceModal('post-builders-cleaning')">Back to Home</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Upholstery Cleaning Modal -->
+    <div id="upholstery-cleaning" class="service-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-close" onclick="closeServiceModal('upholstery-cleaning')">×</div>
+                <h2 class="modal-title">Upholstery Cleaning</h2>
+                <p class="modal-subtitle">Professional fabric and furniture care</p>
+            </div>
+            <div class="modal-body">
+                <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80" alt="Upholstery Cleaning" class="service-image">
+                
+                <p class="service-description-full">
+                    Our professional upholstery cleaning service revitalizes your furniture, removing deep-seated dirt, stains, and allergens. Using advanced cleaning technology and eco-friendly solutions, we restore the beauty and extend the life of your upholstered items.
+                </p>
+                
+                <div class="service-details">
+                    <div class="service-features">
+                        <h4>Our Services Include:</h4>
+                        <ul>
+                            <li>Sofa and chair cleaning</li>
+                            <li>Mattress sanitization</li>
+                            <li>Carpet and rug cleaning</li>
+                            <li>Stain removal treatments</li>
+                            <li>Fabric protection application</li>
+                            <li>Odor elimination</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="service-benefits">
+                        <h4>Benefits:</h4>
+                        <ul>
+                            <li>Extended furniture lifespan</li>
+                            <li>Improved indoor air quality</li>
+                            <li>Allergen and dust mite removal</li>
+                            <li>Stain-free and fresh-looking furniture</li>
+                            <li>Professional fabric care</li>
+                            <li>Quick drying times</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <a href="https://wa.me/254700467558?text=I%20saw%20this%20on%20your%20website%20can%20I%20get%20the%20quote%20of%20Upholstery%20Cleaning%20service?" class="cta-button">Get Upholstery Cleaning Quote</a>
+                <button class="back-home-btn" onclick="closeServiceModal('upholstery-cleaning')">Back to Home</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Events Clean Up Modal -->
+    <div id="events-clean-up" class="service-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-close" onclick="closeServiceModal('events-clean-up')">×</div>
+                <h2 class="modal-title">Events Clean Up</h2>
+                <p class="modal-subtitle">Professional post-event cleaning services</p>
+            </div>
+            <div class="modal-body">
+                <img src="https://images.unsplash.com/photo-1505373877841-8d25f7d46678?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80" alt="Events Clean Up" class="service-image">
+                
+                <p class="service-description-full">
+                    Our event cleanup service takes care of the mess after your celebration, so you can focus on the memories. We provide efficient and thorough cleaning for all types of events, from intimate gatherings to large corporate functions.
+                </p>
+                
+                <div class="service-details">
+                    <div class="service-features">
+                        <h4>Our Services Include:</h4>
+                        <ul>
+                            <li>Post-party cleanup</li>
+                            <li>Venue restoration</li>
+                            <li>Waste collection and disposal</li>
+                            <li>Floor cleaning and mopping</li>
+                            <li>Table and surface cleaning</li>
+                            <li>Emergency spill response</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="service-benefits">
+                        <h4>Benefits:</h4>
+                        <ul>
+                            <li>Stress-free event hosting</li>
+                            <li>Quick venue turnaround</li>
+                            <li>Professional waste management</li>
+                            <li>Flexible scheduling</li>
+                            <li>Comprehensive cleanup checklist</li>
+                            <li>Eco-friendly disposal methods</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <a href="https://wa.me/254700467558?text=I%20saw%20this%20on%20your%20website%20can%20I%20get%20the%20quote%20of%20Events%20Clean%20Up%20service?" class="cta-button">Get Events Clean Up Quote</a>
+                <button class="back-home-btn" onclick="closeServiceModal('events-clean-up')">Back to Home</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Swimming Pool Cleaning Modal -->
+    <div id="swimming-pool-cleaning" class="service-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-close" onclick="closeServiceModal('swimming-pool-cleaning')">×</div>
+                <h2 class="modal-title">Swimming Pool Cleaning</h2>
+                <p class="modal-subtitle">Professional pool maintenance and care</p>
+            </div>
+            <div class="modal-body">
+                <img src="https://images.unsplash.com/photo-1575429198097-0414ec08e8cd?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80" alt="Swimming Pool Cleaning" class="service-image">
+                
+                <p class="service-description-full">
+                    Our swimming pool cleaning service ensures your pool remains crystal clear, safe, and inviting all year round. We provide comprehensive maintenance that includes chemical balancing, equipment checks, and thorough cleaning.
+                </p>
+                
+                <div class="service-details">
+                    <div class="service-features">
+                        <h4>Our Services Include:</h4>
+                        <ul>
+                            <li>Regular pool cleaning</li>
+                            <li>Water chemical balancing</li>
+                            <li>Filter system maintenance</li>
+                            <li>Debris and leaf removal</li>
+                            <li>Tile and surface cleaning</li>
+                            <li>Equipment inspection and repair</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="service-benefits">
+                        <h4>Benefits:</h4>
+                        <ul>
+                            <li>Crystal clear water always</li>
+                            <li>Safe swimming environment</li>
+                            <li>Extended pool equipment life</li>
+                            <li>Professional water testing</li>
+                            <li>Preventative maintenance</li>
+                            <li>Customized service schedules</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <a href="https://wa.me/254700467558?text=I%20saw%20this%20on%20your%20website%20can%20I%20get%20the%20quote%20of%20Swimming%20Pool%20Cleaning%20service?" class="cta-button">Get Swimming Pool Cleaning Quote</a>
+                <button class="back-home-btn" onclick="closeServiceModal('swimming-pool-cleaning')">Back to Home</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Landscaping & Gardening Modal -->
+    <div id="landscaping-gardening" class="service-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-close" onclick="closeServiceModal('landscaping-gardening')">×</div>
+                <h2 class="modal-title">Landscaping & Gardening</h2>
+                <p class="modal-subtitle">Beautiful outdoor spaces creation and maintenance</p>
+            </div>
+            <div class="modal-body">
+                <img src="https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80" alt="Landscaping & Gardening" class="service-image">
+                
+                <p class="service-description-full">
+                    Our landscaping and gardening services transform outdoor spaces into beautiful, functional areas that enhance your property's appeal. From routine maintenance to complete landscape design, we create and maintain gardens that thrive in Nairobi's climate.
+                </p>
+                
+                <div class="service-details">
+                    <div class="service-features">
+                        <h4>Our Services Include:</h4>
+                        <ul>
+                            <li>Garden design and installation</li>
+                            <li>Regular lawn maintenance</li>
+                            <li>Hedge trimming and pruning</li>
+                            <li>Flower bed care</li>
+                            <li>Irrigation system installation</li>
+                            <li>Seasonal planting</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="service-benefits">
+                        <h4>Benefits:</h4>
+                        <ul>
+                            <li>Enhanced property value</li>
+                            <li>Beautiful outdoor living spaces</li>
+                            <li>Expert plant selection and care</li>
+                            <li>Water-efficient landscaping</li>
+                            <li>Regular maintenance schedules</li>
+                            <li>Native and adaptive plant options</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <a href="https://wa.me/254700467558?text=I%20saw%20this%20on%20your%20website%20can%20I%20get%20the%20quote%20of%20Landscaping%20%26%20Gardening%20service?" class="cta-button">Get Landscaping & Gardening Quote</a>
+                <button class="back-home-btn" onclick="closeServiceModal('landscaping-gardening')">Back to Home</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Pest Control & Fumigation Modal -->
+    <div id="pest-control-fumigation" class="service-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-close" onclick="closeServiceModal('pest-control-fumigation')">×</div>
+                <h2 class="modal-title">Pest Control & Fumigation</h2>
+                <p class="modal-subtitle">Effective pest elimination and prevention</p>
+            </div>
+            <div class="modal-body">
+                <img src="https://images.unsplash.com/photo-1595079676339-1534805b32b2?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80" alt="Pest Control & Fumigation" class="service-image">
+                
+                <p class="service-description-full">
+                    Our pest control and fumigation services protect your home or business from unwanted pests using safe, effective methods. We target common Nairobi pests including ants, cockroaches, termites, rodents, and mosquitoes with customized treatment plans.
+                </p>
+                
+                <div class="service-details">
+                    <div class="service-features">
+                        <h4>Our Services Include:</h4>
+                        <ul>
+                            <li>Rodent control and exclusion</li>
+                            <li>Insect fumigation</li>
+                            <li>Termite treatment and prevention</li>
+                            <li>Mosquito control</li>
+                            <li>Bed bug elimination</li>
+                            <li>Regular preventative treatments</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="service-benefits">
+                        <h4>Benefits:</h4>
+                        <ul>
+                            <li>Safe and effective treatments</li>
+                            <li>Long-lasting pest prevention</li>
+                            <li>Healthier living environment</li>
+                            <li>Property protection from damage</li>
+                            <li>Customized treatment plans</li>
+                            <li>Eco-friendly options available</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <a href="https://wa.me/254700467558?text=I%20saw%20this%20on%20your%20website%20can%20I%20get%20the%20quote%20of%20Pest%20Control%20%26%20Fumigation%20service?" class="cta-button">Get Pest Control & Fumigation Quote</a>
+                <button class="back-home-btn" onclick="closeServiceModal('pest-control-fumigation')">Back to Home</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Why Choose Us -->
+    <section style="background-color: rgba(232, 245, 233, 0.2);">
+        <div class="container">
+            <h2 class="section-title">Why Choose Easy Bins Enterprises Ltd</h2>
+            <div class="content-box">
+                <p>Choosing Easy Bins Enterprises Ltd ensures that your facility—whether an office building, factory, or warehouse—remains consistently clean and free of germs.</p>
+                <ul style="margin-top: 20px; padding-left: 20px;">
+                    <li style="margin-bottom: 10px;">A dedicated and professionally trained workforce</li>
+                    <li style="margin-bottom: 10px;">Significant investment in modern, up-to-date equipment and cleaning machinery</li>
+                    <li style="margin-bottom: 10px;">Uniformed staff with ID badges for easy identification</li>
+                    <li style="margin-bottom: 10px;">Strong collaboration between cleaners, supervisors, and management</li>
+                    <li style="margin-bottom: 10px;">A personalized approach tailored to your needs</li>
+                    <li style="margin-bottom: 10px;">100% reliable and expert services across all sectors</li>
+                    <li style="margin-bottom: 10px;">Fully supervised work</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contact -->
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">Contact Us</h2>
+            <div class="content-box">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
+                    <div>
+                        <h3 style="color: var(--footer-accent); margin-bottom: 15px;">Contact Information</h3>
+                        <div class="contact-info">
+                            <p><strong>Location:</strong> Lunga Lunga Road, Lunga Lunga Plaza, 1st floor Room5</p>
+                            <p><strong>Postal Address:</strong> P.O BOX 26826-00500 NAIROBI</p>
+                            <p><strong>Telephone:</strong> 0726 406 527 OR 0792907050, </p>
+                            <p><strong>Email:</strong> easybins12@gmail.com </p>
+                            <p><strong>Email:</strong>  easy.bins@yahoo.com</p>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 style="color: var(--footer-accent); margin-bottom: 15px;">Our Clients</h3>
+                        <p>We proudly serve a diverse range of clients including:</p>
+                        <ul style="margin-top: 10px; padding-left: 20px; column-count: 2;">
+                            <li>Tononoka Rolling Mills</li>
+                            <li>Edible Oil Products</li>
+                            <li>Kenrom Chemicals</li>
+                            <li>Tri-clover industries Ltd</li>
+                            <li>Kenroid Ltd</li>
+                            <li>Adix Plastic Industries Ltd</li>
+                            <li>Supra Textile Industries Ltd</li>
+                            <li>King Plastic Industries Ltd</li>
+                            <li>Addison Industries Ltd</li>
+                            <li>Sunflag Textiles Industries Ltd</li>
+                            <li>General industries Ltd</li>
+                            <li>ASL Packaging Industries Ltd</li>
+                            <li>Wood Products</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+    <div class="marquee">
+        <marquee behavior="scroll" direction="left">Experience the Ultimate Clean • Experience the Ultimate Clean • Experience the Ultimate Clean • Experience the Ultimate Clean • Experience the Ultimate Clean</marquee>
+    </div>
+    
+    <!-- Stats Section -->
+    <div class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number" data-target="10000">0</div>
+                    <div class="stat-label">Served Clients</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-target="11">0</div>
+                    <div class="stat-label">Years of Experience</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-target="100">0</div>
+                    <div class="stat-label">Environmental Commitment</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Easy Bin Enterprises Ltd</h3>
+                <p>Your trusted partner for comprehensive waste management and cleaning solutions since 2014.</p>
+                <div class="social-links">
+                    <a href="#" class="social-link" aria-label="Facebook">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="white">
+                            <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="social-link" aria-label="Twitter">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="white">
+                            <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="social-link" aria-label="Instagram">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="white">
+                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                        </svg>
+                    </a>
+                </div>
+                <p class="social-handle">@easybins ltd</p>
+            </div>
+            <div class="footer-section">
+                <!--quick links-->
+                <h3>Quick Links</h3>
+                <ul style="list-style: none;">
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Details</h3>
+                <p><span style="color: white; margin-right: 8px;">👨‍💼</span> Elijah Ocharo - Director</p>
+                <p><span style="color: white; margin-right: 8px;">📞</span> 0726 406 527 or 0792907050</p>
+                <p><span style="color: white; margin-right: 8px;">📮</span> P.O. Box 26826-00500 Nairobi</p>
+                <p><span style="color: white; margin-right: 8px;">📧</span> easybins12@gmail.com</p>
+                 <p><span style="color: white; margin-right: 8px;">📧</span> easybins@yahoo.com</p>
+                <p><span style="color: white; margin-right: 8px;">🌐</span> www.easybins.co.ke</p>
+                <p><span style="color: white; margin-right: 8px;">🏢</span> LungaLunga Plaza 1st Floor room No5</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Easy Bin Enterprises Limited. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+    
+    <!-- Careers Modal -->
+    <div id="careersModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Careers at Easy Bin</h2>
+                <button class="close-btn" id="closeCareers">×</button>
+            </div>
+            <p>🚫 Easy Bins is not recruiting now. Keep on checking.</p>
+            <button class="back-btn" id="careersBackBtn">Back to Home</button>
+        </div>
+    </div>
+    
+    <!-- FAQ Modal -->
+    <div id="faqModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Frequently Asked Questions</h2>
+                <button class="close-btn" id="closeFaq">×</button>
+            </div>
+            
+            <div class="quiz-section">
+                <h3 style="color: var(--footer-accent); margin-bottom: 15px;">Quick Quiz</h3>
+                
+                <div class="quiz-question">
+                    <p><strong>Do you cover all areas in Nairobi?</strong></p>
+                    <div class="quiz-option" data-question="1" data-answer="yes">
+                        <div class="option-checkbox">✓</div>
+                        <span>Yes</span>
+                    </div>
+                    <div class="quiz-option" data-question="1" data-answer="no">
+                        <div class="option-checkbox">✗</div>
+                        <span>No</span>
+                    </div>
+                </div>
+                
+                <div class="quiz-question" style="margin-top: 20px;">
+                    <p><strong>Do you have Service Hours?</strong></p>
+                    <div class="quiz-option" data-question="2" data-answer="yes">
+                        <div class="option-checkbox">✓</div>
+                        <span>Yes</span>
+                    </div>
+                    <div class="quiz-option" data-question="2" data-answer="no">
+                        <div class="option-checkbox">✗</div>
+                        <span>No</span>
+                    </div>
+                </div>
+                
+                <div class="quiz-answer" id="quizAnswer" style="margin-top: 20px; padding: 15px; background-color: rgba(232, 245, 233, 0.2); border-radius: 5px; display: none;">
+                    <h4 style="color: var(--footer-accent); margin-bottom: 10px;">Answer:</h4>
+                    <p id="answerText"></p>
+                </div>
+            </div>
+            
+            <button class="back-btn" id="faqBackBtn">Back to Home</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mobile Navigation Toggle
+            const mobileNavToggle = document.getElementById('mobileNavToggle');
+            const mainNav = document.getElementById('mainNav');
+            
+            mobileNavToggle.addEventListener('click', function() {
+                mainNav.classList.toggle('active');
+            });
+            
+            // Careers Modal
+            const careersLink = document.getElementById('careersLink');
+            const careersModal = document.getElementById('careersModal');
+            const closeCareers = document.getElementById('closeCareers');
+            const careersBackBtn = document.getElementById('careersBackBtn');
+            
+            careersLink.addEventListener('click', function(e) {
+                e.preventDefault();
+                careersModal.style.display = 'flex';
+            });
+            
+            closeCareers.addEventListener('click', function() {
+                careersModal.style.display = 'none';
+            });
+            
+            careersBackBtn.addEventListener('click', function() {
+                careersModal.style.display = 'none';
+            });
+            
+            // FAQ Modal
+            const faqLink = document.getElementById('faqLink');
+            const faqModal = document.getElementById('faqModal');
+            const closeFaq = document.getElementById('closeFaq');
+            const faqBackBtn = document.getElementById('faqBackBtn');
+            const quizOptions = document.querySelectorAll('.quiz-option');
+            const quizAnswer = document.getElementById('quizAnswer');
+            const answerText = document.getElementById('answerText');
+            
+            faqLink.addEventListener('click', function(e) {
+                e.preventDefault();
+                faqModal.style.display = 'flex';
+            });
+            
+            closeFaq.addEventListener('click', function() {
+                faqModal.style.display = 'none';
+            });
+            
+            faqBackBtn.addEventListener('click', function() {
+                faqModal.style.display = 'none';
+            });
+            
+            // Quiz Option Selection
+            quizOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    const question = this.getAttribute('data-question');
+                    const answer = this.getAttribute('data-answer');
+                    
+                    // Remove selected class from all options in the same question
+                    const questionOptions = document.querySelectorAll(`.quiz-option[data-question="${question}"]`);
+                    questionOptions.forEach(opt => {
+                        opt.classList.remove('selected');
+                        opt.querySelector('.option-checkbox').classList.remove('checked');
+                    });
+                    
+                    // Add selected class to clicked option
+                    this.classList.add('selected');
+                    this.querySelector('.option-checkbox').classList.add('checked');
+                    
+                    // Show answer
+                    if (question === '1') {
+                        if (answer === 'yes') {
+                            answerText.textContent = " Yes, absolutely! Easy Bin Enterprises provides comprehensive waste management coverage across every corner of Nairobi County. Our extensive logistics network ensures no location is beyond our reach";
+                        } else {
+                            answerText.textContent = "No, we not only serve the CBD alone";
+                        }
+                    } else if (question === '2') {
+                        if (answer === 'yes') {
+                            answerText.textContent = "MON - FRI 6:00AM- 6:00PM"
+                            answerText.textContent = "we  have rigid limitations - our scheduling is designed around your operational needs. We understand that waste management isn't a 9-to-5 business.";
+                        }
+                    }
+                    
+                    quizAnswer.style.display = 'block';
+                });
+            });
+            
+            // Close modals when clicking outside
+            window.addEventListener('click', function(e) {
+                if (e.target === careersModal) {
+                    careersModal.style.display = 'none';
+                }
+                if (e.target === faqModal) {
+                    faqModal.style.display = 'none';
+                }
+            });
+            
+            // Counter animation
+            const counters = document.querySelectorAll('.stat-number');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const counter = entry.target;
+                        const target = +counter.getAttribute('data-target');
+                        const suffix = target === 100 ? '%' : '+';
+                        const duration = 2000; // 2 seconds
+                        const step = target / (duration / 16); // 60fps
+                        let current = 0;
+                        
+                        counter.classList.add('animated');
+                        
+                        const updateCounter = () => {
+                            current += step;
+                            if (current < target) {
+                                counter.textContent = Math.floor(current) + suffix;
+                                requestAnimationFrame(updateCounter);
+                            } else {
+                                counter.textContent = target + suffix;
+                            }
+                        };
+                        
+                        updateCounter();
+                        observer.unobserve(counter);
+                    }
+                });
+            }, { threshold: 0.5 });
+            
+            counters.forEach(counter => {
+                observer.observe(counter);
+            });
+            
+            // Map functionality
+            const areas = document.querySelectorAll('.area');
+            const areaInfo = document.querySelector('.area-info');
+            const areaTitle = areaInfo.querySelector('h3');
+            const areaDescription = areaInfo.querySelector('p');
+            
+            // Area descriptions
+            const areaData = {
+                'Westlands': 'Westlands is a key commercial and residential area. We provide daily waste collection services to both residential and commercial properties.',
+                'Industrial Area': 'Our industrial waste management solutions include specialized collection and disposal services for manufacturing and industrial clients.',
+                'Karen': 'In Karen, we offer eco-friendly waste management with a focus on recycling and organic waste composting.',
+                'Langata': 'We serve Langata with regular residential waste collection and community recycling initiatives.',
+                'Kileleshwa': 'Kileleshwa receives comprehensive waste management services tailored to its mixed residential and commercial landscape.',
+                'South B/C': 'Our services in South B and C include regular waste collection and community clean-up programs.',
+                'Parklands': 'Parklands benefits from our specialized waste collection schedules for both residential and commercial properties.'
+            };
+            
+            // Add event listeners to areas
+            areas.forEach(area => {
+                const areaName = area.getAttribute('data-area');
+                
+                area.addEventListener('mouseenter', function() {
+                    areaInfo.classList.add('active');
+                    areaTitle.textContent = areaName;
+                    areaDescription.textContent = areaData[areaName] || 'We provide comprehensive waste management services in this area.';
+                    
+                    // Highlight the area
+                    area.classList.add('highlight');
+                });
+                
+                area.addEventListener('mouseleave', function() {
+                    areaInfo.classList.remove('active');
+                    area.classList.remove('highlight');
+                });
+                
+                area.addEventListener('click', function() {
+                    // For mobile devices, toggle the info on click
+                    if (window.innerWidth <= 768) {
+                        if (areaInfo.classList.contains('active')) {
+                            areaInfo.classList.remove('active');
+                        } else {
+                            areaInfo.classList.add('active');
+                            areaTitle.textContent = areaName;
+                            areaDescription.textContent = areaData[areaName] || 'We provide comprehensive waste management services in this area.';
+                        }
+                    }
+                });
+            });
+        });
+        
+        // Function to open service modal
+        function openServiceModal(serviceId) {
+            document.getElementById(serviceId).style.display = 'block';
+            document.body.style.overflow = 'hidden'; // Prevent scrolling
+        }
+        
+        // Function to close service modal
+        function closeServiceModal(serviceId) {
+            document.getElementById(serviceId).style.display = 'none';
+            document.body.style.overflow = 'auto'; // Restore scrolling
+        }
+        
+        // Close modal when clicking outside the content
+        window.onclick = function(event) {
+            const modals = document.getElementsByClassName('service-modal');
+            for (let i = 0; i < modals.length; i++) {
+                if (event.target == modals[i]) {
+                    modals[i].style.display = 'none';
+                    document.body.style.overflow = 'auto';
+                }
+            }
+        }
+        
+        // Close modal with Escape key
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                const modals = document.getElementsByClassName('service-modal');
+                for (let i = 0; i < modals.length; i++) {
+                    if (modals[i].style.display === 'block') {
+                        modals[i].style.display = 'none';
+                        document.body.style.overflow = 'auto';
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
